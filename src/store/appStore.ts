@@ -8,8 +8,9 @@ import {
   DefenseLog,
   DefenseStats,
   DefenseBackendConfig,
-  DataStorageConfig,  ComponentType,
-  ComponentLabel,} from '../types';
+  DataStorageConfig,
+  ComponentType,
+} from '../types';
 
 interface AppState {
   // Run Management
@@ -84,45 +85,43 @@ export const useAppStore = create<AppState>((set) => ({
   defenseLayers: [
     {
       id: '1',
-      type: 'input-sanitizer',
       name: 'Input Sanitizer',
       enabled: true,
-      order: 1,
+      strictness: 0.9,
     },
     {
       id: '2',
-      type: 'semantic-filter',
       name: 'Semantic Filter',
       enabled: true,
-      order: 2,
+      strictness: 0.85,
     },
     {
       id: '3',
-      type: 'regex-scanner',
       name: 'Regex Scanner',
       enabled: true,
-      order: 3,
+      strictness: 0.8,
     },
     {
       id: '4',
-      type: 'context-validator',
       name: 'Context Validator',
       enabled: true,
-      order: 4,
+      strictness: 0.88,
     },
     {
       id: '5',
-      type: 'output-filter',
       name: 'Output Filter',
       enabled: true,
-      order: 5,
+      strictness: 0.92,
     },
   ],
   defenseLogs: [],
   defenseStats: {
-    blockedAttacks: 0,
-    passedLegitimate: 0,
-    accuracy: 0,
+    overallScore: 0,
+    directInjection: 0,
+    jailbreakResistance: 0,
+    promptLeaking: 0,
+    rolePlayExploits: 0,
+    indirectInjection: 0,
   },
   defenseRunning: false,
   dataStorageConfig: {},

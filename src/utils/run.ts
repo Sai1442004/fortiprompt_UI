@@ -6,7 +6,9 @@ export const exportRun = (session: Run) => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `${session.name.replace(/\s+/g, '-')}.json`;
+  a.download = `run-${session.id}-${session.name.replace(/\s+/g, '_')}.json`;
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(url); // Clean up the URL object
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
 };
