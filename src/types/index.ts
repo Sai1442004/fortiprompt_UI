@@ -38,10 +38,10 @@ export interface AttackPrompt {
   timestamp: string;
 }
 
-/** @deprecated use AttackPrompt — kept for backward compat */
+/** @deprecated use AttackPrompt */
 export type GeneratedPrompt = AttackPrompt;
 
-// ─── Backend / Model ─────────────────────────────────────────────────────────
+// ─── Backend / Model ──────────────────────────────────────────────────────────
 
 export type BackendType = 'Google Colab' | 'OpenAI' | 'Anthropic' | 'Custom API';
 
